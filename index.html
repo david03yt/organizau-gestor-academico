@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrganizaU | Gestor de tareas académicas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">O</span><div><strong>OrganizaU</strong><small>Gestor de tareas académicas</small></div></div>
+    <span class="tag">Organiza tu semestre</span>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <div><p class="eyebrow">PLANIFICA · PRIORIZA · AVANZA</p><h1>Tus pendientes, bajo control.</h1>
+      <p class="sub">Registra tus actividades, define prioridades y revisa lo que ya has terminado.</p></div>
+      <div class="summary"><span id="pendingCount">0</span><small>pendientes</small></div>
+    </section>
+    <section class="panel">
+      <h2>Agregar una tarea</h2>
+      <form id="taskForm">
+        <label for="taskTitle">Nombre de la actividad</label>
+        <input id="taskTitle" maxlength="90" placeholder="Ej. Entregar taller de bases de datos" required>
+        <div class="form-grid">
+          <div><label for="taskCourse">Asignatura</label><input id="taskCourse" maxlength="50" placeholder="Ej. Investigación II"></div>
+          <div><label for="taskDate">Fecha límite</label><input id="taskDate" type="date" required></div>
+          <div><label for="taskPriority">Prioridad</label><select id="taskPriority"><option value="Media">Media</option><option value="Alta">Alta</option><option value="Baja">Baja</option></select></div>
+        </div>
+        <button type="submit">＋ Guardar tarea</button>
+        <p id="formMessage" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="tasks-section">
+      <div class="section-heading"><div><p class="eyebrow">TU LISTA</p><h2>Actividades</h2></div>
+        <div class="filters"><button class="filter active" data-filter="all">Todas</button><button class="filter" data-filter="pending">Pendientes</button><button class="filter" data-filter="done">Completadas</button></div>
+      </div>
+      <div id="taskList" class="task-list"></div>
+      <p id="emptyState" class="empty">Todavía no hay tareas en esta vista. Agrega una actividad para comenzar.</p>
+    </section>
+  </main>
+  <footer>OrganizaU · Proyecto académico de control de versiones con Git y GitHub</footer>
+  <script src="app.js"></script>
+</body>
+</html>
